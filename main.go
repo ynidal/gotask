@@ -33,7 +33,7 @@ func usage() {
 	fmt.Fprint(os.Stderr, `gotask - a tiny task tracker
 
 Usage:
-  gotask [-file path] <command> [options]
+  gotask [-path path_to_file] <command> [options]
 
 Commands:
   add <title...>     add a new task
@@ -41,6 +41,6 @@ Commands:
   done <id>          mark a task as completed
 
 Options:
-  -file string       JSON data file (default: user config dir)
+  -path string       JSON data file (default: user config dir)
 `)
-}	
+}

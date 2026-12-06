@@ -168,7 +168,7 @@ func (taskList *TaskList) hasTask(otherTask Task) bool {
 
 func (taskList *TaskList) LastID() int {
 	if taskList.Len() == 0 {
-		return 1
+		return 0
 	}
 	lasttask := slices.MaxFunc(taskList.Tasks, func(a, b Task) int {return cmp.Compare(a.ID, b.ID)})
 	return lasttask.ID
@@ -186,6 +186,7 @@ func (taskList *TaskList) Clear() int {
 	count := taskList.Len()
 	clear(taskList.Tasks)
 	taskList.Tasks = nil
+	taskList.NextID = 0
 	return count
 }
 

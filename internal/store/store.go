@@ -182,9 +182,14 @@ func addTask(args []string, taskList *task.TaskList) error {
 
 func removeTask(args []string, taskList *task.TaskList) error {
 	flagSet := flag.NewFlagSet("remove", flag.ContinueOnError)
-	all := flagSet.Bool("all", false, "include complete task")
+	all := flagSet.Bool("all", false, "remove all tasks")
+	completedOnly := flagSet.Bool("done", false, "remove only completed tasks")
 	if err := parseFlagSet(flagSet, args); err != nil {
 		return err
+	}
+	if *completedOnly {
+		taskList.ClearCompleted()
+		return nil
 	}
 	if *all {
 		taskList.Clear()
